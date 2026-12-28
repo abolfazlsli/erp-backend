@@ -10,7 +10,7 @@ router = APIRouter(
 
 # ================= Dociuments and tags ================
 auth = docs.Users()
-
+roles = docs.Users()
 
 
 @router.get("/profile" , response_model=schema.UsersMeresponce)
@@ -36,3 +36,29 @@ async def verify_phone (
     data : Annotated[schema.VerifyOtpDto , Body()]
 ) :
     return await services.verifyOtp(db , data)
+
+
+
+@router.get("/roles" , tags=[roles.roles])
+async def get_roles (
+    db : Annotated[Session , Depends(get_db)] ,
+    user : Annotated[User , Depends(peremission_requier("roles.get" , "roles"))]
+
+) :
+    return 
+
+
+@router.post("/roles" , tags=[roles.roles])
+async def create_roles (
+    db : Annotated[Session , Depends(get_db)] , 
+    user : Annotated[User , Depends(peremission_requier("roles.create"))] ,
+    data : Annotated[schema.CreateRoleDto , Body()]
+) :
+    return
+
+@router.put("/roles" , tags=[roles.roles])
+async def edit_roles (
+    db : Annotated[Session , Depends(get_db)] ,
+    user : Annotated[User , Depends(peremission_requier("roles.edit"))]
+) :
+    return

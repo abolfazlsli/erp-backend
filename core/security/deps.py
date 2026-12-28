@@ -57,3 +57,25 @@ def get_curent_user (
         )
     return user
 
+
+def get_user_peremissions (
+        user : User
+) :
+    if not user.role :
+        return set()
+    return {perm.permission.code for perm in user.role.role_permissions}
+
+def peremission_requier (
+        *persmissions : str
+) :
+    def dependecy (
+        user : User = Depends(get_curent_user) , 
+    ) :
+        user_peremissions = get_user_peremissions(user)
+        if not any(code in user_peremissions for code in persmissions):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED , 
+                detail="peremission deniane"
+            )
+        return user
+    return dependecy

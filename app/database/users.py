@@ -63,9 +63,13 @@ class Contract (BasicTable) :
         default=False ,  
     )
 
+    party_school_name : Mapped[str] = mapped_column(
+        nullable=False, 
+        unique=True ,
+    )
 
     contract_clauses : Mapped[list['ContractClause']] = relationship(back_populates="contract")
-
+    sign : Mapped["SignVerifycation"] = relationship(back_populates="contract" , uselist=False)
 
 class Owner(BasicTable) :
     __tablename__ = "owners"
@@ -74,12 +78,7 @@ class Owner(BasicTable) :
     phone : Mapped[str] = mapped_column(nullable=False , unique=True)
     national_code : Mapped[str] = mapped_column(nullable=False , unique=True)
 
-    origin_id : Mapped[int | None] = mapped_column(
-        ForeignKey("origins.id") , 
-        nullable=True ,
-    )
-
-    origin : Mapped["Origin"] = relationship(back_populates="owner")
+    origin : Mapped["Origin | None"] = relationship(back_populates="owner" , uselist=False)
 
 class Origin (BasicTable) :
     __tablename__ = "origins"
@@ -92,7 +91,7 @@ class Origin (BasicTable) :
     )
  
     owner : Mapped["Owner"] = relationship(back_populates="origin")
-    units : Mapped['Units'] = relationship(back_populates="origin")
+    units : Mapped[list['Units']] = relationship(back_populates="origin")
 
 
 
@@ -318,3 +317,33 @@ class LoginLogs (BasicTable) :
 
 
 
+
+
+
+class SignVerifycation (BasicTable) :
+    __tablename__ = "sign_verifycation"
+
+    phone : Mapped[str] = mapped_column(
+        nullable=False , 
+        unique=True
+    )
+    name : Mapped[str] = mapped_column(
+        nullable=False
+    )
+    contract_id : Mapped[int] = mapped_column(
+        ForeignKey("contracts.id") , 
+        nullable=False
+    )
+    code : Mapped[str] = mapped_column(
+        nullable=False , 
+    )
+    is_signed : Mapped[bool] = mapped_column(
+        nullable=False , 
+        default=False , 
+        server_default=False
+    ) 
+
+
+    contract : Mapped["Contract"] = relationship(
+        back_populates="sign"
+    )

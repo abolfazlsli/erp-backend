@@ -30,6 +30,20 @@ class CreateSingeContractDto (BaseModel) :
     party_name : str = Field(max_length=50 , min_length=20)
     party_national_code : str = Field(max_length=11 , min_length=11)
     party_phone : str = Field(max_length=13 , min_length=10)
+    school_name : str = Field(max_length=50 , min_length=20)
 
 class AddContractClauseDto(CreateContractClause) :
     contract_id : str = Field(max_length=36 , min_length=36)
+
+class GetByContractId (BaseModel) :
+    contract_id : str = Field(max_length=36 , min_length=36)
+
+
+class SignContract(GetPhoneDto) :
+    contract_id : str = Field(max_length=32 , min_length=32)
+
+
+
+class VerifySignDto (GetPhoneDto) :
+    code : str = Field(max_length=10 , min_length=4)
+    contract_id : str = Field(max_length=32 , min_length=32)

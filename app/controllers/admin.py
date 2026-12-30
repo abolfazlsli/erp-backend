@@ -56,4 +56,20 @@ async def add_contract_clause (
     admin : Annotated[Admin , Depends(admin_requier)] , 
     data : Annotated[schema.AddContractClauseDto , Body()]
 ) :
-    return
+    return await service.addContractCluse(db , admin , data)
+
+
+@router.delete("/blocked-contract")
+async def pendding_contract(
+    db : Annotated[Session , Depends(get_db)] , 
+    admin : Annotated[Admin , Depends(admin_requier)] , 
+    data : Annotated[schema.GetByContractId , Body()]
+) :
+    return await service.blockedContractService(db , admin , data)
+
+@router.post("/create-sign-contract")
+async def sign_contract (
+    db : Annotated[Session , Depends(get_db)] , 
+    data : Annotated[schema.SignContract , Body()]
+) :
+    return await service.createSignService(db , data)

@@ -16,3 +16,8 @@ class ById(ResponceModel) :
 class QuerySize(BaseModel):
     offset: int = Field(default=0, ge=0, le=30)
     limit: int = Field(default=10, ge=0, le=30)
+
+
+
+class GetPhoneDto (BaseModel) :
+    phone : str = Field(max_length=11 , min_length=10)
